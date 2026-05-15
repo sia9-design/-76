@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>عيد ميلاد أختي الغالية - 22 عاماً من الجمال</title>
+    <!-- Google Fonts: خطوط فاخرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (أيقونات رائعة) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- مكتبة QR Code JS -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* لمسة أناقة، لكن النصوص قابلة للنسخ إذا أردت */
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(145deg, #1a0b2e 0%, #2a1a44 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            cursor: default;
+        }
+
+        /* خلفية متحركة نجوم وبريق */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite alternate;
+            box-shadow: 0 0 8px rgba(255,255,200,0.8);
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.1; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        /* الحاوية الرئيسية */
+        .birthday-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            width: 90%;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 70px 70px 70px 40px;
+            box-shadow: 0 35px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.2);
+            padding: 30px 25px 50px 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,215,150,0.5);
+        }
+
+        /* رأس الصفحة */
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #FFD966, #FFB347, #FF6B6B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .hero .age-badge {
+            display: inline-block;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            padding: 8px 25px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #FFE6B3;
+            border: 1px solid rgba(255,215,0,0.6);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero .age-badge i {
+            color: #FFD966;
+            margin: 0 8px;
+        }
+
+        /* بطاقة الصورة مع تأثير زجاجي */
+        .sister-card {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            align-items: center;
+        }
+
+        .img-frame {
+            flex: 1;
+            min-width: 240px;
+            text-align: center;
+            position: relative;
+        }
+
+        .img-frame .circle-photo {
+            width: 260px;
+            height: 260px;
+            margin: 0 auto;
+            background: linear-gradient(45deg, #FFD194, #70e1f5);
+            border-radius: 50%;
+            padding: 7px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+            transition: transform 0.4s ease;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .circle-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(255,250,210,0.9);
+        }
+
+        .greeting-text {
+            flex: 1.5;
+            min-width: 260px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 50px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,200,100,0.6);
+        }
+
+        .greeting-text h2 {
+            font-size: 2.2rem;
+            color: #FFEFC0;
+            margin-bottom: 15px;
+        }
+
+        .greeting-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #F8F0E3;
+            font-weight: 500;
+        }
+
+        .greeting-text .signature {
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #FFCC88;
+        }
+
+        /* العد التنازلي الرائع + عيد ميلاد سعيد */
+        .countdown-area {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 70px;
+            padding: 20px;
+            margin: 35px 0 25px;
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 1.8rem;
+            color: #FFDEAD;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .timer-box {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: rgba(20, 10, 35, 0.7);
+            border-radius: 30px;
+            padding: 12px 20px;
+            min-width: 100px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #FFC857;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .time-unit span:first-child {
+            font-size: 2.4rem;
+            font-weight: 900;
+            display: block;
+            color: #FFE484;
+            letter-spacing: 2px;
+        }
+
+        .time-unit span:last-child {
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #FADB85;
+        }
+
+        /* بطاقة التهاني الديناميكية مع تأثير الكتابة */
+        .message-card {
+            background: linear-gradient(125deg, rgba(255,215,150,0.2), rgba(255,150,100,0.1));
+            border-radius: 65px;
+            padding: 35px 25px;
+            margin: 35px 0;
+            text-align: center;
+            border: 1px solid #FFE0A3;
+            transition: all 0.3s;
+        }
+
+        .message-card i {
+            font-size: 3rem;
+            color: #FFBC6E;
+            margin-bottom: 15px;
+        }
+
+        .dynamic-message {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #FFF5E1;
+            min-height: 110px;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        /* قسم الفيديو */
+.video-section {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* نسبة 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 35px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border: 2px solid rgba(255, 215, 150, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.video-wrapper video,
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 33px;
+    object-fit: cover;
+}
+
+.video-caption {
+    margin-top: 12px;
+    color: #FFDCA8;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* تحسينات للموبايل */
+@media (max-width: 680px) {
+    .video-wrapper {
+        border-radius: 25px;
+    }
+    .video-caption {
+        font-size: 1rem;
+    }
+}
+ 
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-glam {
+            background: rgba(0,0,0,0.6);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #FFE6AF;
+            cursor: pointer;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            border: 1px solid #FFC978;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-glam i {
+            margin-left: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-glam:hover {
+            background: #FFB347;
+            color: #2a1a44;
+            transform: scale(1.05);
+            border-color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* قسم الهدية ورمز QR الجديد */
+        .gift-section {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 55px;
+            margin: 30px 0 20px;
+            padding: 25px 20px;
+            border: 1px solid rgba(255, 200, 100, 0.6);
+            text-align: center;
+        }
+
+        .gift-title {
+            font-size: 2rem;
+            color: #FFDCA8;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .gift-title i {
+            margin: 0 10px;
+            color: #FFB347;
+        }
+
+        .qr-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .qr-code-box {
+            background: white;
+            padding: 15px;
+            border-radius: 35px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .qr-code-box:hover {
+            transform: scale(1.02);
+        }
+        .qr-code-box #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .qr-code-box canvas, .qr-code-box img {
+            border-radius: 20px;
+            width: 160px;
+            height: 160px;
+        }
+
+        .gift-message {
+            background: rgba(255,215,150,0.2);
+            border-radius: 50px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #FFEFC0;
+            font-size: 1.1rem;
+        }
+
+        .btn-gift {
+            background: linear-gradient(95deg, #D4AF37, #FFB347);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2e1b47;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 10px;
+        }
+
+        .btn-gift i {
+            margin-right: 12px;
+        }
+
+        .btn-gift:hover {
+            transform: scale(1.05);
+            background: linear-gradient(95deg, #FFC85C, #FF9F40);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        /* قائمة الأمنيات بتأثيرات */
+        .wishes-section {
+            background: rgba(0,0,0,0.25);
+            border-radius: 50px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .wishes-section h3 {
+            font-size: 1.8rem;
+            color: #FFD9A5;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .wish-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .wish-item {
+            background: rgba(255,245,200,0.1);
+            border-radius: 90px;
+            padding: 10px 20px;
+            backdrop-filter: blur(6px);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px dashed #FFB347;
+            color: #FCE6B4;
+        }
+
+        .wish-item i {
+            margin-left: 8px;
+            color: #FFB347;
+        }
+
+        /* footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1rem;
+            color: #D9C49C;
+            border-top: 1px solid rgba(255,210,120,0.3);
+            padding-top: 20px;
+        }
+
+        /* تأثيرات انفجار بالونات بسيطة عند التهاني */
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 680px) {
+            .birthday-container {
+                padding: 20px 15px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .dynamic-message {
+                font-size: 1.2rem;
+            }
+            .timer-box {
+                gap: 12px;
+            }
+            .time-unit {
+                min-width: 70px;
+                padding: 8px 12px;
+            }
+            .time-unit span:first-child {
+                font-size: 1.5rem;
+            }
+            .gift-title {
+                font-size: 1.6rem;
+            }
+            .btn-gift {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-bg" id="starsContainer"></div>
+<canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+<div class="birthday-container">
+    <div class="hero">
+        <h1>🎂 كل عام وأنتِ النور 🎂</h1>
+        <div class="age-badge">
+            <i class="fas fa-crown"></i> اثنين وعشرون ربيعاً   <i class="fas fa-heart"></i>
+        </div>
+        <div style="margin-top: 15px; font-size: 1.2rem; color:#FFDD99;"> مايو 28 — يوم ميلاد الأميرة اهانيثيا </div>
+    </div>
+
+    <div class="sister-card">
+        <div class="img-frame">
+            <div class="circle-photo">
+                <img src="1.jpeg">
+            </div>
+        </div>
+        <div class="greeting-text">
+            <h2><i class="fas fa-star-of-life"></i>  زهرة اللوتس خاصتي  <i class="fas fa-star-of-life"></i></h2>
+            <p>أنتِ فرحة العمر وقطعة من روحي، بمناسبة عيد ميلادك الـ 22 أسأل الله أن يملأ حياتك سعادة ونجاحاً وأن يحقق كل أحلامك. كل عام وأنتِ مصدر فخرنا وبهجتنا.</p>
+            <div class="signature">❤️ من قلب أحبكِ كثيراً ❤️</div>
+        </div>
+    </div>
+<!-- === قسم الفيديو الاحتفالي === -->
+<div class="video-section">
+    <div class="video-wrapper">
+        <video id="birthdayVideo" controls poster="thumbnail.jpg">
+            <source src="sia1.mp4"video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو، لكن يمكنك <a href="sia1.mp4"_blank" style="color:#FFB347;">تحميله من هنا</a>.
+        </video>
+    </div>
+    <p class="video-caption">🎬 فيديو خاص من قلبي لكِ يا أغلى أخت 💖</p>
+</div>
+    <!-- العد التنازلي المتجدد حتى 28 مايو مع وقت حقيقي -->
+    <div class="countdown-area">
+        <div class="countdown-title"><i class="fas fa-hourglass-half"></i> العد التنازلي لعيد ميلادكِ</div>
+        <div class="timer-box" id="countdownTimer">
+            <div class="time-unit"><span id="days">00</span><span>يوم</span></div>
+            <div class="time-unit"><span id="hours">00</span><span>ساعة</span></div>
+            <div class="time-unit"><span id="minutes">00</span><span>دقيقة</span></div>
+            <div class="time-unit"><span id="seconds">00</span><span>ثانية</span></div>
+        </div>
+    </div>
+
+    <!-- بطاقة التهاني التفاعلية -->
+    <div class="message-card">
+        <i class="fas fa-gift"></i>
+        <div class="dynamic-message" id="dynamicMessage">
+            اضغط على الزر لتهنئتها بطريقة مميزة!
+        </div>
+        <div class="btn-group">
+            <button class="btn-glam" id="wishBtn"><i class="fas fa-comment-dots"></i> أرسِل تهنئة خاصة</button>
+            <button class="btn-glam" id="balloonBtn"><i class="fas fa-balloon"></i> فجّر البالونات 🎈</button>
+        </div>
+    </div>
+
+    <!-- === قسم الهدية ورمز QR الجديد === -->
+    <div class="gift-section">
+        <div class="gift-title">
+            <i class="fas fa-qrcode"></i> هديتكِ الخاصة <i class="fas fa-gem"></i>
+        </div>
+        <div class="qr-wrapper">
+            <div class="qr-code-box" id="qrcodeContainer">
+                <!-- سيتم إنشاء QR Code هنا بواسطة مكتبة QRCode.js -->
+                <div id="qrcode"></div>
+            </div>
+            <div style="max-width: 280px;">
+                <p style="color:#FFE0A3; font-weight:500;">✨ امسحي الرمز بهاتفكِ ✨<br> لتحصلي على مفاجأة عيد الميلاد وهدية من القلب 🎁</p>
+            </div>
+        </div>
+        <div class="gift-message">
+            <i class="fas fa-music"></i> هذه الهدية الرقمية تحمل رسالة حب وأمنيات. اضغطي على الزر أدناه لاستلام هديتكِ الفورية!
+        </div>
+        <button class="btn-gift" id="unlockGiftBtn"><i class="fas fa-gift"></i> 🎁 افتحي هديتكِ الآن 🎁</button>
+    </div>
+    <!-- قائمة أمنيات فاخرة -->
+    <div class="wishes-section">
+        <h3><i class="fas fa-feather-alt"></i> أمنياتي لكِ بعمر جديد</h3>
+        <div class="wish-list">
+            <div class="wish-item"><i class="fas fa-heart"></i> صحة وسعادة دائمة</div>
+            <div class="wish-item"><i class="fas fa-graduation-cap"></i> تحقيق أحلامك </div>
+            <div class="wish-item"><i class="fas fa-briefcase"></i> نجاح باهر في مسيرتك</div>
+            <div class="wish-item"><i class="fas fa-smile-beam"></i> أيام مليئة بالضحك</div>
+            <div class="wish-item"><i class="fas fa-globe"></i> سفر ورحلات ممتعة</div>
+            <div class="wish-item"><i class="fas fa-crown"></i> كل ما تتمنيه يتحقق</div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+                <i class="fas fa-calendar-alt"></i>   اهداء من سيليا الي زهرة اللوتس خاصتي لاتمام عامها الـ 22 <i class="fas fa-birthday-cake"></i>
+
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ======================= رمز QR باركود مع رابط هدية افتراضي (يمكن تغييره) =======================
+        // رابط هديتك – يمكن تعديله إلى رابط فيديو، رسالة صوتية، أو بطاقة إلكترونية خاصة
+        const giftLink = "https://youtu.be/Ttm_EIe59Pg?si=pruQZYQuoU1zM9e8"; // مثال: رابط فيديو تهنئة، غيّره إلى رابط هديتك الحقيقي.
+        // إنشاء QR Code باستخدام مكتبة QRCode.js
+        const qrcodeDiv = document.getElementById("qrcode");
+        new QRCode(qrcodeDiv, {
+            text: giftLink,
+            width: 160,
+            height: 160,
+            colorDark: "#4a1d6d",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        // زر الهدية لفتح الرابط مع تأثير احتفالي
+        const unlockBtn = document.getElementById('unlockGiftBtn');
+        unlockBtn.addEventListener('click', () => {
+            // إضافة تأثير احتفالي جميل
+            startConfetti(400);
+            createFloatingHeartsSpecial();
+            // رسالة تظهر في dynamic message
+            const msgDiv = document.getElementById('dynamicMessage');
+            msgDiv.innerHTML = "🎁🎀 مبروك! هذه هديتكِ يا أغلى أخت، أتمنى أن تنال إعجابك! افتحي الرابط الآن 🎀🎁";
+            // فتح الرابط في نافذة جديدة بعد نصف ثانية
+            setTimeout(() => {
+                window.open(giftLink, '_blank');
+            }, 600);
+        });
+        
+        function createFloatingHeartsSpecial() {
+            const container = document.querySelector('.birthday-container');
+            for(let i=0; i<25; i++) {
+                let heart = document.createElement('i');
+                heart.className = 'fas fa-heart';
+                heart.style.position = 'absolute';
+                heart.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+                heart.style.fontSize = `${Math.random() * 24 + 16}px`;
+                heart.style.left = `${Math.random() * 90 + 5}%`;
+                heart.style.bottom = '-20px';
+                heart.style.zIndex = '99';
+                heart.style.opacity = '0.9';
+                heart.style.pointerEvents = 'none';
+                heart.style.transition = 'all 3.5s ease-out';
+                container.appendChild(heart);
+                setTimeout(() => {
+                    heart.style.transform = `translateY(-500px) rotate(${Math.random() * 60 - 30}deg)`;
+                    heart.style.opacity = '0';
+                }, 30);
+                setTimeout(() => heart.remove(), 3600);
+            }
+        }
+
+        // ======================= متغيرات التاريخ =======================
+        let targetDate = new Date(2026, 4, 28, 0, 0, 0);
+        const now = new Date();
+        if (now > targetDate) {
+            targetDate = new Date(2027, 4, 28, 0, 0, 0);
+        }
+        
+        function updateCountdown() {
+            const current = new Date();
+            const diff = targetDate - current;
+            if (diff <= 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                if (!window.birthdayFlag) {
+                    window.birthdayFlag = true;
+                    const msgDiv = document.getElementById('dynamicMessage');
+                    if(msgDiv.innerText.includes("اليوم هو يوم ميلادك")){}
+                    else{
+                        msgDiv.innerHTML = "🎉🎂 اليوم هو يوم ميلادكِ يا أروع أخت! كل سنة وأنتِ طيبة! 🎂🎉";
+                        startConfetti(300);
+                    }
+                }
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / (3600000));
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // ======================= رسائل التهنئة الجذابة =======================
+        const wishesList = [
+            "✨ أختي الجميلة، كل عام وأنتِ نور البيت وبهجة الروح. عيد ميلاد سعيد يا حبيبتي ✨",
+            "🌸 في عيد ميلادك الـ22، أتمنى لكِ سنة مليئة بالنجاح والتحقيق لكل الأماني. أنتِ مصدر إلهامي! 🌸",
+            "🎈 عساكِ لعامك القادم ترفعين الرأس فخراً. أنتِ تستحقين كل السعادة في هذه الدنيا 🎈",
+            "💖 إلى أختي التي تشبه القمر، عيد ميلاد سعيد. معكِ الحياة أجمل، أحبكِ جداً 💖",
+            "🌟 ٢٨ مايو هو يوم مميز لأن فيه جاءت أجمل هدية لعائلتنا، أنتِ! كل عام وأنتِ فرحة العمر 🌟",
+            "👑 ملكتنا الصغيرة تكبر وتصبح ملكة متوجة في 22 ربيعاً. أسعد الله أيامك 👑",
+            "🍭 كل الحلويات لا تضاهي حلاوة روحك. عيد ميلاد سعيد يا غالية 🍭",
+            "🌹 أختي الحنونة، أدعو الله أن يجعله عام خير وبركة ومغفرة. يوم ميلادك هو عيدنا كلنا 🌹"
+        ];
+        
+        const dynamicMsgDiv = document.getElementById('dynamicMessage');
+        const wishBtn = document.getElementById('wishBtn');
+        
+        wishBtn.addEventListener('click', () => {
+            let randomIndex = Math.floor(Math.random() * wishesList.length);
+            let selectedMsg = wishesList[randomIndex];
+            dynamicMsgDiv.innerHTML = selectedMsg;
+            dynamicMsgDiv.style.opacity = '0';
+            dynamicMsgDiv.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                dynamicMsgDiv.style.transition = 'all 0.4s ease';
+                dynamicMsgDiv.style.opacity = '1';
+                dynamicMsgDiv.style.transform = 'scale(1)';
+            }, 50);
+            createFloatingHearts();
+            startConfetti(120);
+        });
+        
+        function createFloatingHearts() {
+            const container = document.querySelector('.birthday-container');
+            for(let i=0; i<12; i++) {
+                let heart = document.createElement('i');
+                heart.className = 'fas fa-heart';
+                heart.style.position = 'absolute';
+                heart.style.color = `hsl(${Math.random() * 30 + 340}, 100%, 65%)`;
+                heart.style.fontSize = `${Math.random() * 20 + 16}px`;
+                heart.style.left = `${Math.random() * 90 + 5}%`;
+                heart.style.bottom = '-20px';
+                heart.style.zIndex = '99';
+                heart.style.opacity = '0.9';
+                heart.style.pointerEvents = 'none';
+                heart.style.transition = 'all 3s ease-out';
+                container.appendChild(heart);
+                setTimeout(() => {
+                    heart.style.transform = `translateY(-400px) rotate(${Math.random() * 40 - 20}deg)`;
+                    heart.style.opacity = '0';
+                }, 50);
+                setTimeout(() => heart.remove(), 3100);
+            }
+        }
+        
+        const balloonBtn = document.getElementById('balloonBtn');
+        balloonBtn.addEventListener('click', () => {
+            startConfetti(400);
+            for(let i=0; i<30; i++) {
+                createBalloonElement();
+            }
+            dynamicMsgDiv.innerHTML = "🎉🎈 ها هي البالونات تملأ السماء احتفالاً بعيد ميلادك الرائع! 🎈🎉";
+        });
+        
+        function createBalloonElement() {
+            const balloonDiv = document.createElement('div');
+            balloonDiv.innerHTML = '🎈';
+            balloonDiv.style.position = 'fixed';
+            balloonDiv.style.bottom = '-50px';
+            balloonDiv.style.left = `${Math.random() * 100}%`;
+            balloonDiv.style.fontSize = `${Math.random() * 40 + 30}px`;
+            balloonDiv.style.zIndex = '9999';
+            balloonDiv.style.pointerEvents = 'none';
+            balloonDiv.style.transition = 'all 6s linear';
+            balloonDiv.style.opacity = '0.9';
+            document.body.appendChild(balloonDiv);
+            setTimeout(() => {
+                balloonDiv.style.transform = `translateY(-120vh) rotate(${Math.random() * 30 - 15}deg)`;
+                balloonDiv.style.opacity = '0';
+            }, 30);
+            setTimeout(() => balloonDiv.remove(), 5500);
+        }
+        
+        // Confetti Canvas
+        let confettiActive = false;
+        let confettiAnimationId;
+        let particles = [];
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        
+        function startConfetti(count = 180) {
+            if(confettiActive) {
+                addMoreParticles(count);
+                return;
+            }
+            confettiActive = true;
+            particles = [];
+            for(let i=0; i<count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: `hsl(${Math.random() * 360}, 90%, 60%)`,
+                    speedX: (Math.random() - 0.5) * 2.2,
+                    speedY: Math.random() * 5 + 6,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 8,
+                });
+            }
+            function drawConfetti() {
+                if(!confettiActive) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let stillAlive = false;
+                for(let p of particles) {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.rotation += p.rotationSpeed;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI/180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+                    if(p.y < canvas.height + 100) stillAlive = true;
+                }
+                particles = particles.filter(p => p.y < canvas.height + 200);
+                if(particles.length === 0) {
+                    confettiActive = false;
+                    cancelAnimationFrame(confettiAnimationId);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    return;
+                }
+                confettiAnimationId = requestAnimationFrame(drawConfetti);
+            }
+            resizeCanvas();
+            drawConfetti();
+        }
+        
+        function addMoreParticles(extra) {
+            if(!confettiActive) {
+                startConfetti(extra);
+                return;
+            }
+            for(let i=0; i<extra; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - 50,
+                    size: Math.random() * 8 + 4,
+                    color: `hsl(${Math.random() * 360}, 90%, 65%)`,
+                    speedX: (Math.random() - 0.5) * 2.5,
+                    speedY: Math.random() * 6 + 5,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                });
+            }
+        }
+        
+        function generateStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            for(let i=0; i<250; i++) {
+                let star = document.createElement('div');
+                star.classList.add('star');
+                let size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = Math.random() * 3 + 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        generateStars();
+        
+        setTimeout(() => {
+            dynamicMsgDiv.innerHTML = "🎀 مرحى! عيد ميلاد أختي الجميلة قادم، ودائمًا أنتِ في قلبي 🎀";
+            createFloatingHearts();
+        }, 800);
+        
+        function checkIfBirthdayToday() {
+            const today = new Date();
+            if(today.getDate() === 28 && today.getMonth() === 4) {
+                dynamicMsgDiv.innerHTML = "🎂 اليوم هو اليوم! عيد ميلاد سعيد يا أغلى أخت! كل سنة وأنتِ بخير وصحة وسعادة 🎂";
+                startConfetti(500);
+            }
+        }
+        checkIfBirthdayToday();
+    })();
+</script>
+</body>
+</html>
